@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הסטיקרים הכי טובים של בן</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#080b12;
+  --text:#f4f5f7;
+  --muted:#9ca3af;
+  --accent:#78a9d8;
+  --gold:#d6b66b;
+  --line:#344155;
+  --card:#eef1f6;
+}
+*{box-sizing:border-box}
+html,body{
+  margin:0;width:100%;height:100%;
+  background:var(--bg);color:var(--text);
+  font-family:Heebo,sans-serif;overflow:hidden;font-size:120%
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse at 15% 15%,#1b3550 0,transparent 40%),
+    radial-gradient(ellipse at 85% 85%,#242039 0,transparent 42%);
+  opacity:.32
+}
+.slide{
+  position:absolute;inset:0;display:none;flex-direction:column;
+  padding:4vh 6vw 100px;overflow-y:auto;opacity:0;z-index:1
+}
+.slide.active{display:flex;animation:slideIn .55s ease forwards}
+@keyframes slideIn{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:none}
+}
+.center{justify-content:center;align-items:center;text-align:center}
+.content{max-width:1320px;width:100%;margin:auto;position:relative}
+h1{font-size:clamp(3rem,6.5vw,6rem);line-height:1.13;margin:0 0 25px;font-weight:800}
+h2{font-size:clamp(2.3rem,4.5vw,4rem);line-height:1.18;margin:0 0 22px;font-weight:700}
+p{font-size:clamp(1.2rem,1.8vw,1.65rem);line-height:1.55;margin:0 0 17px}
+.kicker{
+  color:var(--accent);letter-spacing:.17em;text-transform:uppercase;
+  font-size:1rem;margin-bottom:14px;font-weight:600
+}
+.subtitle{color:var(--muted);font-size:1.55rem}
+.gold{color:var(--gold)}
+.muted{color:var(--muted)}
+.pill{
+  display:inline-block;border:1px solid #526174;border-radius:100px;
+  padding:6px 16px;color:#bdc9d8;font-size:1rem;margin:4px
+}
+button{
+  font-family:inherit;font-size:1rem;color:white;background:#111b2aee;
+  border:1px solid #52769d;border-radius:10px;padding:9px 16px;
+  cursor:pointer;transition:.2s
+}
+button:hover{background:#365578;transform:translateY(-2px)}
+button:active{transform:scale(.98)}
+.controls{position:fixed;bottom:18px;left:22px;display:flex;gap:8px;z-index:100;direction:ltr}
+.counter{position:fixed;bottom:26px;right:28px;color:#758196;font-size:.9rem;z-index:100}
+#progress{
+  position:fixed;top:0;right:0;height:3px;
+  background:var(--accent);z-index:300;transition:width .3s
+}
+
+/* ===== Stickers ===== */
+.sticker-slide .content{
+  display:flex;flex-direction:column;align-items:center;gap:14px
+}
+.sticker-card{
+  background:radial-gradient(circle at 30% 20%,#fff,var(--card));
+  border-radius:30px;padding:16px;
+  box-shadow:0 22px 60px #000a,0 0 0 6px #ffffff14;
+  transform:rotate(var(--tilt,0deg));
+  transition:transform .4s
+}
+.sticker-card:hover{transform:rotate(0) scale(1.03)}
+.sticker-card img{
+  display:block;width:min(62vh,80vw);height:min(62vh,80vw);
+  object-fit:contain;border-radius:0
+}
+.sticker-meta{display:flex;gap:14px;align-items:center;color:var(--muted);font-size:1rem}
+.sticker-meta b{color:var(--gold);font-weight:700}
+
+.chapter-num{
+  font-size:clamp(5rem,14vw,11rem);font-weight:900;line-height:1;
+  color:transparent;-webkit-text-stroke:2px var(--accent);margin-bottom:6px
+}
+
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px;
+  margin-top:10px
+}
+.grid .sticker-card{padding:5px;border-radius:14px;box-shadow:0 4px 14px #0008}
+.grid .sticker-card img{width:100%;height:auto;aspect-ratio:1}
+.grid .sticker-card:hover{z-index:2;transform:scale(1.6) rotate(0)}
+
+/* ===== Generated sticker ===== */
+.gen-sticker{
+  width:min(62vh,80vw);height:min(62vh,80vw);
+  animation:wobble 3.2s ease-in-out infinite;transform-origin:50% 90%
+}
+@keyframes wobble{
+  0%,100%{transform:rotate(-3deg)}
+  50%{transform:rotate(3deg)}
+}
+.twinkle{animation:twinkle 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.twinkle.d2{animation-delay:.45s}
+.twinkle.d3{animation-delay:.9s}
+@keyframes twinkle{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:.25;transform:scale(.55)}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="deck"></div>
+
+<div class="controls">
+  <button onclick="toggleFullscreen()" title="מסך מלא">⛶</button>
+  <button onclick="nextSlide()" title="שקופית הבאה">←</button>
+  <button onclick="previousSlide()" title="שקופית קודמת">→</button>
+</div>
+<div class="counter" id="counter"></div>
+
+<script>
+/* =====================================================
+   CONTENT
+===================================================== */
+
+const DIR='assessts/';
+
+const chapters=[
+  {
+    title:'בן במדים',
+    sub:'סלפים מהשטח, בין משימה למשימה',
+    files:[
+      '02c9779d-68ab-4f01-8645-99fb5d8c430d',
+      '1abfc29d-1f02-42ea-afe1-e5649c06ae88',
+      '20135361-afb9-499d-8827-05fb6569f773',
+      'a46691b0-7f3a-4aeb-86c3-8e820e7f97c5',
+      'c0c26246-0fbe-4d85-92cb-0fb121f6319f',
+      'a958566b-78a3-45b5-adc7-573569f6c007',
+      '40b7a0bd-d310-436e-a55e-99f312733ae8',
+      'ccccf424-3b2f-4966-bcfe-1ab4798628e6'
+    ]
+  },
+  {
+    title:'בן המשודרג',
+    sub:'כשהפנים של בן מגיעות לעולם הגיימינג והאנימציה',
+    files:[
+      '958a51a2-f790-4422-adb5-34efb9e0fa6f',
+      'f0cbe3f4-530e-4ba0-8f50-e4404d15030c',
+      '87ce9142-d5ca-4c0c-93e0-6039862aa6bc',
+      '17808c67-b8ec-47ed-99e5-841e7aa0d243',
+      '4e417bdf-3208-454f-b2ba-23ce88344a11',
+      '7cb1ff7a-20b3-4c92-b3f9-81faa5600544'
+    ]
+  },
+  {
+    title:'בן והבירות',
+    sub:'לפני, אחרי, ובאמצע',
+    files:[
+      '892e3795-8d2e-4a33-bdbb-d4525ea9a037',
+      '8bc219d2-3c66-499f-b990-88b8e420de78',
+      'c0205051-bbec-421c-9535-90b2a67809f2'
+    ]
+  },
+  {
+    title:'הישגים',
+    sub:'תואר, מרתון, עגבניות ומשוואות',
+    files:[
+      '55c0baa9-fae6-4c42-8658-ace6d86b53c2',
+      'f69d2651-e1cb-4026-9392-e1d923d781b2',
+      'ed05b75f-6e41-47cd-886a-bc243d942860',
+      '6a50723a-5161-4fe3-8f62-09328f72afc9'
+    ]
+  },
+  {
+    title:'בן, מקרוב',
+    sub:'מראות, מבטים ורגעי חסד',
+    files:[
+      '0fc2fb89-0fcc-4fce-9ccb-4c657594d7e2',
+      '386f377c-c636-466a-89f6-e02288814852',
+      'e5c6f50f-6d65-4eeb-a99d-73498539a66d',
+      '6119933d-aa49-494e-b793-04300187d510',
+      '47b74c6e-a03b-4f50-8d08-95e8908bbac4',
+      'c25721d1-67ee-4f30-a9e3-8233556859c7',
+      'c4a4b018-11ab-4127-89e2-58a1aa9ec6d7',
+      'bd720853-a299-42da-83ac-b45390db2028',
+      '19e11c9e-129a-452e-98c2-07deda776061',
+      'c06bf189-6950-4e41-ab96-5e87976cc72f',
+      'f484e41b-d7a0-4efe-bb1f-30e047adc175',
+      'e0bdadbf-e481-499e-9856-84275f298c42'
+    ]
+  }
+];
+const total=chapters.reduce((n,c)=>n+c.files.length,0);
+
+/* =====================================================
+   SLIDE BUILDING
+===================================================== */
+
+const img=f=>`<img src="${DIR}${f}.webp" alt="סטיקר של בן">`;
+const slidesHtml=[];
+
+slidesHtml.push(`
+<section class="slide center">
+  <div class="content">
+    <div class="kicker">אוסף מיוחד · ${total} סטיקרים</div>
+    <h1>הסטיקרים הכי טובים<br><span class="gold">של בן</span></h1>
+    <p class="subtitle">מצגת הוקרה לאדם שתמיד יוצא טוב בתמונה</p>
+  </div>
+</section>`);
+
+slidesHtml.push(`
+<section class="slide center">
+  <div class="content">
+    <div class="kicker">למה בעצם?</div>
+    <h2>כי בן תמיד מצטלם מצוין</h2>
+    <p>מישהו חייב להנציח את הרגעים המדהימים האלה.<br>אז הפכתי אותם לסטיקרים.</p>
+  </div>
+</section>`);
+
+let n=0;
+slidesHtml.push(`
+<section class="slide center">
+  <div class="content">
+    <div class="kicker">על הפרק היום</div>
+    <h2>היום נלמד מה הופך את הסטיקרים של בן<br>ל<span class="gold">GOAT</span></h2>
+    <p class="subtitle">והם מתחלקים לכמה קטגוריות שונות</p>
+  </div>
+</section>`);
+chapters.forEach((ch,ci)=>{
+  slidesHtml.push(`
+<section class="slide center">
+  <div class="content">
+    <div class="chapter-num">${String(ci+1).padStart(2,'0')}</div>
+    <h2>${ch.title}</h2>
+    <p class="subtitle">${ch.sub}</p>
+  </div>
+</section>`);
+
+  ch.files.forEach((f,i)=>{
+    n++;
+    const tilt=(n%2?-1.5:1.5);
+    slidesHtml.push(`
+<section class="slide sticker-slide center">
+  <div class="content">
+    <div class="sticker-card" style="--tilt:${tilt}deg">${img(f)}</div>
+    <div class="sticker-meta">
+      <span>${ch.title}</span>·<b>${n} / ${total}</b>
+    </div>
+  </div>
+</section>`);
+  });
+});
+
+slidesHtml.push(`
+<section class="slide">
+  <div class="content">
+    <div class="kicker">כולם ביחד</div>
+    <h2>האוסף המלא</h2>
+    <div class="grid">
+      ${chapters.flatMap(c=>c.files).map(f=>`<div class="sticker-card">${img(f)}</div>`).join('')}
+    </div>
+  </div>
+</section>`);
+
+slidesHtml.push(`
+<section class="slide center">
+  <div class="content">
+    <div class="kicker">בונוס · נוצר במיוחד לערב הזה</div>
+    <svg class="gen-sticker" viewBox="0 0 512 512" role="img" aria-label="סטיקר מצוייר של בן">
+      <defs>
+        <filter id="die" x="-10%" y="-10%" width="120%" height="120%">
+          <feMorphology in="SourceAlpha" operator="dilate" radius="9" result="grow"/>
+          <feFlood flood-color="#fff"/>
+          <feComposite in2="grow" operator="in" result="outline"/>
+          <feDropShadow in="outline" dx="0" dy="5" stdDeviation="5" flood-color="#000" flood-opacity=".5" result="shadowed"/>
+          <feMerge>
+            <feMergeNode in="shadowed"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+        <symbol id="spark" viewBox="-20 -20 40 40">
+          <path d="M0-20Q3-3 20 0Q3 3 0 20Q-3 3-20 0Q-3-3 0-20Z"/>
+        </symbol>
+      </defs>
+
+      <g filter="url(#die)">
+        <!-- shirt -->
+        <path d="M62 470C62 410 120 385 190 378L322 378C392 385 450 410 450 470Q256 492 62 470Z" fill="#f4f4f4" stroke="#c9ced6" stroke-width="3"/>
+        <!-- neck -->
+        <rect x="224" y="330" width="64" height="62" rx="18" fill="#c98f6c"/>
+        <path d="M214 380Q256 412 298 380L290 372Q256 396 222 372Z" fill="#c98f6c"/>
+        <!-- ears -->
+        <ellipse cx="156" cy="248" rx="16" ry="27" fill="#d49c78"/>
+        <ellipse cx="356" cy="248" rx="16" ry="27" fill="#d49c78"/>
+        <!-- head -->
+        <ellipse cx="256" cy="238" rx="100" ry="114" fill="#e6b592"/>
+        <!-- hair -->
+        <g fill="#2b1d16">
+          <ellipse cx="256" cy="168" rx="98" ry="46"/>
+          <circle cx="164" cy="190" r="26"/><circle cx="172" cy="156" r="30"/>
+          <circle cx="204" cy="132" r="32"/><circle cx="244" cy="118" r="32"/>
+          <circle cx="286" cy="120" r="32"/><circle cx="322" cy="136" r="31"/>
+          <circle cx="346" cy="166" r="30"/><circle cx="350" cy="198" r="24"/>
+        </g>
+        <g fill="#42302a">
+          <circle cx="212" cy="126" r="12"/><circle cx="268" cy="112" r="12"/><circle cx="326" cy="138" r="11"/>
+        </g>
+        <!-- beard -->
+        <path d="M156 236C158 308 192 388 256 390C320 388 354 308 356 236C346 276 326 294 302 298L210 298C186 294 166 276 156 236Z" fill="#2b1d16"/>
+        <!-- nose -->
+        <ellipse cx="256" cy="262" rx="15" ry="19" fill="#d29b78"/>
+        <!-- mustache -->
+        <path d="M192 300C214 268 244 280 256 294C268 280 298 268 320 300C300 316 270 304 256 304C242 304 212 316 192 300Z" fill="#2b1d16"/>
+        <!-- smirk -->
+        <path d="M226 326Q258 344 296 318" fill="none" stroke="#f1c4b4" stroke-width="7" stroke-linecap="round"/>
+        <!-- eyes -->
+        <ellipse cx="216" cy="224" rx="19" ry="14" fill="#fff"/>
+        <ellipse cx="296" cy="224" rx="19" ry="14" fill="#fff"/>
+        <circle cx="224" cy="225" r="8" fill="#2b1d16"/><circle cx="304" cy="225" r="8" fill="#2b1d16"/>
+        <circle cx="227" cy="222" r="2.6" fill="#fff"/><circle cx="307" cy="222" r="2.6" fill="#fff"/>
+        <!-- eyebrows: one raised -->
+        <path d="M188 198Q216 176 246 196" fill="none" stroke="#2b1d16" stroke-width="11" stroke-linecap="round"/>
+        <path d="M268 202Q296 190 324 206" fill="none" stroke="#2b1d16" stroke-width="11" stroke-linecap="round"/>
+        <!-- selfie arm + phone -->
+        <path d="M430 470C432 430 420 400 392 372" fill="none" stroke="#e6b592" stroke-width="44" stroke-linecap="round"/>
+        <g transform="rotate(-10 392 320)">
+          <rect x="356" y="262" width="74" height="124" rx="14" fill="#1b1f27" stroke="#4b5563" stroke-width="3"/>
+          <rect x="363" y="274" width="60" height="96" rx="6" fill="#3a4a63"/>
+          <circle cx="393" cy="268" r="3.5" fill="#0b0e14"/>
+          <path d="M370 282L412 282L370 330Z" fill="#fff" opacity=".12"/>
+        </g>
+        <ellipse cx="384" cy="384" rx="30" ry="24" fill="#e6b592"/>
+        <!-- label -->
+        <rect x="76" y="26" width="360" height="62" rx="18" fill="#0b0e14"/>
+        <text x="256" y="68" text-anchor="middle" direction="rtl" font-family="Heebo,sans-serif" font-weight="800" font-size="36" fill="#fff">בן בא אותך לזיין</text>
+        <!-- shirt label -->
+        <text x="190" y="440" text-anchor="middle" direction="rtl" font-family="Heebo,sans-serif" font-weight="900" font-size="34" fill="#2b2f38">בן</text>
+      </g>
+
+      <!-- flash sparkles (outside die-cut) -->
+      <g fill="#ffd84a">
+        <use href="#spark" class="twinkle"    x="400" y="170" width="54" height="54"/>
+        <use href="#spark" class="twinkle d2" x="446" y="238" width="38" height="38"/>
+        <use href="#spark" class="twinkle d3" x="332" y="214" width="30" height="30"/>
+      </g>
+    </svg>
+    <h2 style="margin-top:6px">בן. תמיד יוצא טוב.</h2>
+  </div>
+</section>`);
+
+document.getElementById('deck').innerHTML=slidesHtml.join('');
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+let current=0;
+const slides=[...document.querySelectorAll('.slide')];
+
+function updateSlide(){
+  slides.forEach((s,i)=>s.classList.toggle('active',i===current));
+  document.getElementById('counter').textContent=`${current+1} / ${slides.length}`;
+  document.getElementById('progress').style.width=`${((current+1)/slides.length)*100}%`;
+}
+function nextSlide(){ if(current<slides.length-1){current++;updateSlide();} }
+function previousSlide(){ if(current>0){current--;updateSlide();} }
+function toggleFullscreen(){
+  if(!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+  else document.exitFullscreen?.();
+}
+
+document.addEventListener('keydown',e=>{
+  // RTL deck: left arrow moves forward, right arrow moves back
+  if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown'){e.preventDefault();nextSlide();}
+  if(e.key==='ArrowRight'||e.key==='PageUp'){e.preventDefault();previousSlide();}
+  if(e.key.toLowerCase()==='f') toggleFullscreen();
+});
+
+updateSlide();
+</script>
+</body>
+</html>
