@@ -3,5 +3,5 @@ exclude:
   - plugins/
 
 fieldnotes:
-  title: "HTML Fieldnotes"
-  description: "A small collection of HTML experiments, published with GitHub Pages."
+  title: "Mazagoat"
+  description: "Slides, demos, and ideas from Mazagoat, published as shareable HTML pages."

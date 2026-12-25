@@ -1,8 +1,8 @@
 ---
 layout: null
 ---
-{% assign site_title = site.fieldnotes.title | default: 'HTML Fieldnotes' %}
-{% assign site_description = site.fieldnotes.description | default: 'A small collection of HTML experiments, published with GitHub Pages.' %}
+{% assign site_title = site.fieldnotes.title | default: 'Mazagoat' %}
+{% assign site_description = site.fieldnotes.description | default: 'Slides, demos, and ideas from Mazagoat, published as shareable HTML pages.' %}
 <!doctype html>
 <html lang="en">
 <head>
@@ -14,16 +14,16 @@ layout: null
 </head>
 <body>
   <header class="site-header wrap">
-    <a class="wordmark" href="./"><span class="mark" aria-hidden="true">✳</span> {{ site_title | escape }}</a>
+    <a class="wordmark" href="./"><span class="mark" aria-hidden="true">★</span> {{ site_title | escape }}</a>
     {% if site.github.repository_url %}
     <a class="small-link" href="{{ site.github.repository_url | escape }}">Site repository <span aria-hidden="true">↗</span></a>
     {% endif %}
   </header>
   <main class="wrap">
     <section class="intro">
-      <p class="eyebrow">The HTML collection</p>
-      <h1>Small pages.<br><em>Big ideas.</em></h1>
-      <p class="lede">Explore published HTML pages by topic. Open a folder to see the pages inside.</p>
+      <p class="eyebrow">The collection</p>
+      <h1><em>Mazagoat.</em></h1>
+      <p class="lede">Browse the published pages by topic. Open a folder to see what’s inside.</p>
     </section>
     <section aria-labelledby="folders">
       <div class="section-heading">
