@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>המחקרים הכי חשובים אי פעם</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#080b12;
+  --panel:#111827;
+  --panel2:#172235;
+  --text:#f4f5f7;
+  --muted:#9ca3af;
+  --accent:#78a9d8;
+  --gold:#d6b66b;
+  --line:#344155;
+  --green:#69bd91;
+  --red:#d87878;
+}
+*{box-sizing:border-box}
+html,body{
+  margin:0;width:100%;height:100%;
+  background:var(--bg);color:var(--text);
+  font-family:Heebo,sans-serif;overflow:hidden
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse at 15% 15%,#1b3550 0,transparent 40%),
+    radial-gradient(ellipse at 85% 85%,#242039 0,transparent 42%);
+  opacity:.32
+}
+.slide{
+  position:absolute;inset:0;display:none;flex-direction:column;
+  padding:6vh 8vw 9vh;overflow-y:auto;opacity:0;z-index:1
+}
+.slide.active{display:flex;animation:slideIn .55s ease forwards}
+@keyframes slideIn{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:none}
+}
+.center{justify-content:center;align-items:center;text-align:center}
+.content{max-width:1160px;width:100%;margin:auto;position:relative}
+h1{font-size:clamp(2.5rem,6vw,5.5rem);line-height:1.13;margin:0 0 25px;font-weight:800}
+h2{font-size:clamp(2rem,4vw,3.5rem);line-height:1.18;margin:0 0 25px;font-weight:700}
+h3{font-size:1.45rem;margin:0 0 10px}
+p,li{font-size:clamp(1.05rem,1.7vw,1.4rem);line-height:1.65}
+p{margin:0 0 17px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.kicker{
+  color:var(--accent);letter-spacing:.17em;text-transform:uppercase;
+  font-size:.85rem;margin-bottom:17px;font-weight:600
+}
+.subtitle{color:var(--muted);font-size:1.35rem}
+.accent{color:var(--accent)}
+.gold{color:var(--gold)}
+.muted{color:var(--muted)}
+.small{font-size:.9rem;color:var(--muted)}
+.two-col{
+  display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center
+}
+.panel{
+  background:linear-gradient(145deg,#172337,#101722);
+  border:1px solid #344155;border-radius:18px;padding:25px
+}
+.media{
+  position:relative;overflow:hidden;border-radius:18px;
+  background:linear-gradient(145deg,#172337,#0c111b);
+  border:1px solid #344155;min-height:280px;
+  display:flex;align-items:center;justify-content:center
+}
+.media img{width:100%;height:100%;max-height:440px;object-fit:contain}
+.media.cover img{object-fit:cover}
+.caption{
+  position:absolute;bottom:0;right:0;left:0;padding:30px 15px 12px;
+  background:linear-gradient(transparent,#05080ddd);
+  font-size:.85rem;color:#d4d9e1
+}
+.source{margin-top:16px;font-size:.85rem;color:#78869a}
+.source a{color:#8faecc}
+.source details{display:inline-block}
+.source summary{
+  cursor:pointer;list-style:none;display:inline-block;
+  border-bottom:1px dotted #718096
+}
+.source details div{margin-top:8px;line-height:1.8}
+button{
+  font-family:inherit;font-size:1rem;color:white;background:#263b55;
+  border:1px solid #52769d;border-radius:10px;padding:11px 22px;
+  cursor:pointer;transition:.2s
+}
+button:hover{background:#365578;transform:translateY(-2px)}
+button:active{transform:scale(.98)}
+.controls{
+  position:fixed;bottom:18px;left:22px;
+  display:flex;gap:8px;z-index:100
+}
+.controls button{padding:8px 15px;background:#111b2aee}
+.counter{
+  position:fixed;bottom:26px;right:28px;
+  color:#758196;font-size:.9rem;z-index:100
+}
+#progress{
+  position:fixed;top:0;right:0;height:3px;
+  background:var(--accent);z-index:300;transition:width .3s
+}
+.notes{
+  display:none;position:fixed;bottom:62px;left:22px;
+  width:min(440px,90vw);background:#1d2939;
+  border:1px solid #60758e;border-radius:12px;padding:18px;
+  z-index:200;font-size:1rem;line-height:1.6;
+  box-shadow:0 12px 40px #0009
+}
+.notes.visible{display:block;animation:slideIn .2s ease}
+.big-number{
+  font-size:clamp(3.5rem,10vw,8rem);
+  color:var(--gold);font-weight:900;line-height:1.1
+}
+.pill{
+  display:inline-block;border:1px solid #526174;border-radius:100px;
+  padding:5px 13px;color:#bdc9d8;font-size:.85rem
+}
+.reveal{opacity:0;transform:translateY(18px);transition:.8s}
+.reveal.shown{opacity:1;transform:none}
+hr{border:0;border-top:1px solid #344155;margin:22px 0}
+img{border-radius:12px}
+.media-placeholder{min-height:260px}
+.two-col .media{min-height:310px}
+/* ===== Presentation size and responsive layout ===== */
+html {
+  font-size: 120%;
+}
+
+.slide {
+  padding: 4vh 6vw 9vh;
+}
+
+.content {
+  max-width: 1320px;
+}
+
+h1 {
+  font-size: clamp(3rem, 6.5vw, 6rem);
+}
+
+h2 {
+  font-size: clamp(2.3rem, 4.5vw, 4rem);
+  margin-bottom: 22px;
+}
+
+h3 {
+  font-size: 1.65rem;
+}
+
+p, li {
+  font-size: clamp(1.2rem, 1.8vw, 1.65rem);
+  line-height: 1.55;
+}
+
+.subtitle {
+  font-size: 1.55rem;
+}
+
+.kicker {
+  font-size: 1rem;
+  margin-bottom: 14px;
+}
+
+.small,
+.source {
+  font-size: 1rem;
+}
+
+button {
+  font-size: 1.12rem;
+  padding: 13px 25px;
+}
+
+.controls button {
+  font-size: 1rem;
+  padding: 9px 16px;
+}
+
+.two-col {
+  gap: 28px;
+}
+
+.panel {
+  padding: 28px;
+}
+
+.media {
+  min-height: 220px;
+  max-height: 48vh;
+}
+
+.media img {
+  max-height: 48vh;
+}
+
+.two-col .media {
+  min-height: 220px;
+}
+
+img {
+  max-width: 100%;
+}
+
+@media (max-width: 900px) {
+  .slide {
+    padding: 4vh 5vw 11vh;
+  }
+
+  .two-col {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .media,
+  .media img,
+  .two-col .media {
+    max-height: 34vh;
+    min-height: 160px;
+  }
+
+  h2 {
+    font-size: clamp(2rem, 6vw, 3rem);
+  }
+}
+
+/* Keep slide content clear of the bottom navigation */
+.slide {
+  padding-bottom: 100px;
+}
+
+.slide .content {
+  max-height: 100%;
+}
+
+/* New image-based slides */
+.full-slide-image {
+  display: block;
+  width: 100%;
+  max-height: 58vh;
+  object-fit: contain;
+  margin: 16px auto;
+  border-radius: 14px;
+}
+
+.pizza img {
+  width: 100%;
+  height: 270px;
+  object-fit: cover;
+}
+
+.penguin-stage {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.penguin-stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 54vh;
+}
+/* =====================================================
+   OPENING — CINEMATIC CONFERENCE SEQUENCE
+===================================================== */
+
+.opening-slide{
+  background:
+    radial-gradient(ellipse at 50% 45%,#182b43 0%,#080b12 65%),
+    #080b12;
+  overflow:hidden;
+  padding:0;
+}
+.opening-slide:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(90deg,transparent 49.9%,#d6b66b0a 50%,transparent 50.1%),
+    linear-gradient(0deg,transparent 49.9%,#d6b66b0a 50%,transparent 50.1%);
+  background-size:100px 100px;
+  mask-image:radial-gradient(ellipse,#000 0%,transparent 75%);
+}
+.opening-stage{
+  position:relative;width:100%;height:100%;
+  min-height:650px;display:flex;align-items:center;
+  justify-content:center;overflow:hidden
+}
+.opening-orbit{
+  position:absolute;width:min(65vw,650px);aspect-ratio:1;
+  border:1px solid #d6b66b55;border-radius:50%;
+  opacity:0;animation:orbitReveal 3s 1s ease forwards,orbitSpin 35s 4s linear infinite;
+}
+.opening-orbit:before,.opening-orbit:after{
+  content:"";position:absolute;inset:8%;
+  border:1px dashed #78a9d855;border-radius:50%;
+}
+.opening-orbit:after{
+  inset:19%;border:1px solid #d6b66b44;
+  transform:rotate(65deg) scaleX(1.4)
+}
+.opening-orbit.orbit-two{
+  width:min(48vw,470px);border-color:#78a9d855;
+  animation:orbitReveal 2s 1.6s ease forwards,orbitSpin 22s 4s linear infinite reverse
+}
+.opening-orbit.orbit-three{
+  width:min(31vw,300px);border-style:dashed;
+  animation:orbitReveal 2s 2s ease forwards,orbitSpin 17s 4s linear infinite
+}
+@keyframes orbitReveal{
+  from{opacity:0;transform:scale(.45)}
+  to{opacity:.8;transform:scale(1)}
+}
+@keyframes orbitSpin{to{rotate:360deg}}
+.opening-ring{
+  position:absolute;width:min(70vw,700px);aspect-ratio:1;
+  border:1px solid transparent;border-top-color:var(--gold);
+  border-bottom-color:#78a9d8;
+  border-radius:50%;opacity:0;
+  animation:ringAppear 2s 1.2s ease forwards,ringRotate 14s 3.2s linear infinite;
+}
+@keyframes ringAppear{to{opacity:.75}}
+@keyframes ringRotate{to{transform:rotate(360deg)}}
+.opening-emblem{
+  position:absolute;width:145px;height:145px;
+  display:grid;place-items:center;z-index:3;
+  opacity:0;transform:scale(.1) rotate(-160deg);
+  animation:emblemReveal 2s 2.1s cubic-bezier(.15,.8,.2,1) forwards;
+}
+.opening-emblem svg{width:100%;height:100%;overflow:visible}
+@keyframes emblemReveal{
+  0%{opacity:0;transform:scale(.1) rotate(-160deg)}
+  70%{opacity:1;transform:scale(1.15) rotate(10deg)}
+  100%{opacity:1;transform:scale(1) rotate(0)}
+}
+.emblem-glow{
+  position:absolute;width:200px;height:200px;border-radius:50%;
+  background:#d6b66b22;filter:blur(30px);
+  opacity:0;animation:glowReveal 2s 2.5s forwards
+}
+@keyframes glowReveal{to{opacity:1}}
+.opening-particle{
+  position:absolute;width:3px;height:3px;background:var(--gold);
+  border-radius:50%;box-shadow:0 0 10px var(--gold);
+  opacity:0;animation:particleFloat 5s linear infinite
+}
+@keyframes particleFloat{
+  0%{opacity:0;transform:translateY(40px) scale(.3)}
+  20%{opacity:.8}
+  80%{opacity:.6}
+  100%{opacity:0;transform:translateY(-180px) scale(1.5)}
+}
+.opening-crosshair{
+  position:absolute;width:85%;height:85%;opacity:0;
+  animation:crosshairReveal 1.5s 3s forwards
+}
+.opening-crosshair:before,.opening-crosshair:after{
+  content:"";position:absolute;background:#d6b66b44
+}
+.opening-crosshair:before{width:1px;height:100%;left:50%}
+.opening-crosshair:after{height:1px;width:100%;top:50%}
+@keyframes crosshairReveal{to{opacity:.45}}
+.opening-title-wrap{
+  position:absolute;z-index:5;top:50%;left:0;right:0;
+  transform:translateY(-50%);text-align:center;
+  padding:0 7vw;pointer-events:none
+}
+.opening-conference-name{
+  font-size:clamp(.7rem,1.5vw,1.05rem);
+  letter-spacing:.35em;color:var(--gold);
+  opacity:0;transform:translateY(20px);
+  animation:textReveal 1.4s 5.5s ease forwards
+}
+.opening-small-rule{
+  height:1px;width:0;margin:20px auto;background:var(--gold);
+  animation:ruleGrow 1.4s 6.1s ease forwards
+}
+@keyframes ruleGrow{to{width:min(420px,60vw)}}
+.opening-main-title{
+  font-size:clamp(2rem,5.2vw,4.7rem);
+  line-height:1.2;font-weight:800;
+  text-shadow:0 5px 40px #000;
+  opacity:0;transform:translateY(30px) scale(.96);
+  animation:textReveal 1.5s 7s cubic-bezier(.2,.8,.2,1) forwards
+}
+.opening-main-title span{
+  display:block;color:var(--accent);
+  margin-top:10px;text-shadow:0 0 35px #78a9d844
+}
+.opening-presenter{
+  font-size:clamp(1rem,2vw,1.4rem);
+  color:#c6d0dd;margin-top:32px;letter-spacing:.08em;
+  opacity:0;transform:translateY(20px);
+  animation:textReveal 1.3s 9s ease forwards
+}
+.opening-bottom{
+  position:absolute;bottom:7%;left:0;right:0;text-align:center;
+  color:#72839a;font-size:.65rem;letter-spacing:.3em;
+  opacity:0;animation:fadeIn 2s 10s forwards
+}
+.opening-side-label{
+  position:absolute;top:50%;font-size:.65rem;
+  letter-spacing:.2em;color:#78889d;opacity:0;
+  writing-mode:vertical-rl
+}
+.opening-side-label.left{left:4%;animation:fadeIn 2s 4s forwards}
+.opening-side-label.right{right:4%;animation:fadeIn 2s 4.5s forwards}
+@keyframes textReveal{
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes fadeIn{to{opacity:.7}}
+.opening-skip{
+  position:absolute;bottom:22px;right:25px;z-index:20;
+  font-size:.75rem;color:#71839a;border:1px solid #344155;
+  padding:6px 12px;border-radius:100px;background:#080b1288;
+  cursor:pointer;opacity:.55
+}
+.opening-skip:hover{opacity:1}
+
+/* mineral */
+.mineral-card{position:relative;overflow:hidden}
+.mineral-card img{transition:transform 1.5s}
+.mineral-card:hover img{transform:scale(1.07)}
+.mineral-tag{
+  position:absolute;bottom:12px;right:14px;
+  background:#080b12cc;padding:7px 12px;border-radius:8px
+}
+
+/* bat */
+.bat-scene{
+  height:340px;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse,#26374b,#080d16 70%);
+  border-radius:18px
+}
+.bat-scene img{
+  height:100%;width:100%;object-fit:contain;
+  animation:batFloat 3s ease-in-out infinite
+}
+@keyframes batFloat{
+  0%,100%{transform:translateY(5px) rotate(-1deg)}
+  50%{transform:translateY(-8px) rotate(1deg)}
+}
+.sound-wave{
+  position:absolute;top:20%;left:12%;width:100px;height:100px;
+  border:2px solid #78a9d855;border-radius:50%;
+  animation:sonar 2s infinite
+}
+.sound-wave:nth-child(2){animation-delay:.65s}
+.sound-wave:nth-child(3){animation-delay:1.3s}
+@keyframes sonar{
+  0%{transform:scale(.3);opacity:.8}
+  100%{transform:scale(2.5);opacity:0}
+}
+
+/* salmon */
+.salmon-figure{
+  background:#030507;border-radius:16px;padding:20px;
+  min-height:310px;display:grid;place-items:center
+}
+.salmon-svg{width:100%;max-width:620px}
+.activation{
+  fill:#ff5146;filter:drop-shadow(0 0 8px #ff443c);
+  animation:activationPulse 1.8s infinite alternate
+}
+@keyframes activationPulse{from{opacity:.2}to{opacity:1}}
+.salmon-grid{stroke:#58606c;stroke-width:1;opacity:.35}
+.scan-line{
+  stroke:#78a9d8;stroke-width:2;opacity:.55;
+  animation:scan 4s linear infinite
+}
+@keyframes scan{
+  from{transform:translateY(-100px)}
+  to{transform:translateY(240px)}
+}
+
+/* herring */
+.spectro{
+  width:100%;height:300px;background:#050a12;
+  border-radius:16px;overflow:hidden;position:relative
+}
+.spectro svg{width:100%;height:100%}
+.spectro-wave{
+  stroke:#78c9d6;stroke-width:3;fill:none;
+  stroke-dasharray:7 9;animation:waveDash 2s linear infinite
+}
+@keyframes waveDash{to{stroke-dashoffset:-64}}
+.spectro-glow{
+  fill:#d6b66b;opacity:.12;
+  animation:glow 2.5s ease-in-out infinite alternate
+}
+@keyframes glow{to{opacity:.55}}
+
+/* fish wake — revised schematic */
+.vortex-scene{
+  height:370px;background:#071723;
+  border:1px solid #264257;border-radius:18px;
+  overflow:hidden;position:relative
+}
+.vortex-scene svg{width:100%;height:100%}
+.flowline{
+  stroke:#7bc4dc;stroke-width:2;fill:none;
+  stroke-dasharray:8 12;animation:flow 1.3s linear infinite;opacity:.7
+}
+@keyframes flow{to{stroke-dashoffset:-40}}
+.vortex{
+  fill:none;stroke:#6eb4d5;stroke-width:2.5;
+  opacity:.8;stroke-dasharray:5 6;
+  animation:spin 7s linear infinite;
+  transform-box:fill-box;transform-origin:center
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dead-fish{
+  animation:deadFishMove 5s ease-in-out infinite;
+  transform-box:fill-box;transform-origin:center
+}
+@keyframes deadFishMove{
+  0%,15%{transform:translateX(0) rotate(0deg)}
+  45%{transform:translateX(-18px) rotate(5deg)}
+  70%{transform:translateX(-36px) rotate(-5deg)}
+  100%{transform:translateX(-10px) rotate(0deg)}
+}
+.flow-label{
+  fill:#a8c6d7;font-size:13px;font-family:Heebo,sans-serif
+}
+
+/* penguin */
+.penguin-stage{
+  height:360px;position:relative;overflow:hidden;
+  background:linear-gradient(#172638,#090f18);
+  border-radius:18px;display:flex;
+  align-items:center;justify-content:center
+}
+.penguin{
+  font-size:6rem;z-index:2;
+  animation:penguinWobble 2s ease-in-out infinite
+}
+@keyframes penguinWobble{
+  0%,100%{transform:rotate(-2deg)}
+  50%{transform:rotate(2deg)}
+}
+.trajectory{
+  position:absolute;width:240px;height:120px;
+  border-top:3px dashed var(--gold);border-radius:50%;
+  transform:rotate(-20deg);top:34%;left:9%;
+  animation:trajectory 2.8s ease-in-out infinite
+}
+@keyframes trajectory{
+  0%{clip-path:inset(0 100% 0 0)}
+  100%{clip-path:inset(0 0 0 0)}
+}
+.pressure-meter{
+  position:absolute;right:20px;top:18px;
+  border:1px solid #65758a;border-radius:10px;
+  padding:12px;background:#080b12aa
+}
+.pressure-meter b{font-size:1.7rem;color:var(--gold)}
+.pressure-toggle{
+  position:absolute;bottom:14px;right:14px;
+  z-index:4;font-size:.75rem;padding:6px 10px
+}
+
+/* pigeon */
+.pigeon-photo{
+  height:340px;overflow:hidden;border-radius:18px;position:relative
+}
+.pigeon-photo img{
+  width:100%;height:100%;object-fit:cover;filter:grayscale(1)
+}
+.pigeon-photo:after{
+  content:"ARCHIVAL MATERIAL";position:absolute;bottom:12px;left:12px;
+  font-size:.7rem;letter-spacing:.15em;color:white;
+  background:#0009;padding:5px 9px
+}
+.target-box{
+  width:150px;height:150px;border:2px solid var(--gold);
+  border-radius:12px;position:absolute;left:20px;top:20px;
+  display:grid;place-items:center;color:var(--gold);
+  font-size:2.5rem;animation:targetBlink 2s infinite
+}
+@keyframes targetBlink{50%{box-shadow:0 0 25px #d6b66b77}}
+
+/* pizza */
+.pizza-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:25px;margin-top:20px
+}
+.pizza{
+  background:var(--panel);border:2px solid #344155;
+  border-radius:18px;padding:15px;text-align:center;
+  cursor:pointer;transition:.25s
+}
+.pizza:hover{border-color:var(--accent);transform:translateY(-5px)}
+.pizza img{width:100%;height:250px;object-fit:cover}
+.pizza.selected{
+  border-color:var(--gold);background:#202b3a;
+  box-shadow:0 0 25px #d6b66b22
+}
+.pizza.correct{border-color:var(--green)}
+.pizza.wrong{border-color:var(--red)}
+.pizza-answer{
+  font-size:clamp(3rem,8vw,7rem);
+  font-weight:900;color:var(--gold)
+}
+.pizza-reveal{animation:answerPop .8s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes answerPop{
+  from{opacity:0;transform:scale(.4) rotate(-8deg)}
+  to{opacity:1;transform:none}
+}
+
+/* graphs */
+.graph-card{
+  background:#0c1420;border:1px solid #344155;
+  border-radius:16px;padding:16px
+}
+.graph-card svg{width:100%;height:auto;display:block}
+.graph-axis{stroke:#a7b2c2;stroke-width:1.5}
+.graph-grid{stroke:#344155;stroke-width:1;stroke-dasharray:3 5}
+.graph-label{fill:#aab7c7;font:14px Heebo,sans-serif}
+.graph-line-a{
+  stroke:#78a9d8;stroke-width:4;fill:none;
+  stroke-dasharray:600;stroke-dashoffset:600;
+  animation:drawLine 2.3s .3s ease forwards
+}
+.graph-line-b{
+  stroke:#d6b66b;stroke-width:4;fill:none;
+  stroke-dasharray:600;stroke-dashoffset:600;
+  animation:drawLine 2.3s .8s ease forwards
+}
+@keyframes drawLine{to{stroke-dashoffset:0}}
+.sun{font-size:3rem;animation:sunPulse 3s infinite}
+@keyframes sunPulse{
+  50%{transform:scale(1.12);filter:drop-shadow(0 0 18px #d6b66b)}
+}
+.model-point{fill:#78a9d8}
+
+/* scatter */
+#scatter{
+  width:100%;height:420px;display:block;
+  background:#0c1420;border-radius:14px
+}
+.scatter-controls{
+  display:flex;gap:12px;align-items:center;
+  margin-top:14px;flex-wrap:wrap
+}
+#scatter-status{color:var(--muted);font-size:.9rem}
+
+/* shirt */
+.shirt-img{
+  width:100%;height:350px;object-fit:contain;
+  background:#f1f1f1;border-radius:15px
+}
+.shirt-graph{background:#fff;border-radius:15px;padding:15px;color:#111}
+.shirt-graph svg{width:100%}
+
+/* video */
+.video-frame{
+  background:#020407;padding:12px;border:1px solid #344155;
+  border-radius:16px;max-width:1000px;margin:20px auto;
+  box-shadow:0 20px 60px #0008
+}
+.video-frame video{
+  display:block;width:100%;max-height:65vh;
+  object-fit:contain;border-radius:8px
+}
+.video-source{text-align:center;font-size:.85rem;color:var(--muted)}
+
+/* source drawer */
+.sources-global{position:fixed;top:16px;left:20px;z-index:99}
+.sources-global button{
+  font-size:.78rem;padding:6px 11px;
+  background:#111b2a99;border-color:#344155;color:#aebbd0
+}
+#sourceDrawer{
+  display:none;position:fixed;inset:0;z-index:400;
+  background:#03060bdc;backdrop-filter:blur(8px);
+  padding:8vh 8vw;overflow:auto
+}
+#sourceDrawer.open{display:block}
+.source-panel{
+  max-width:900px;margin:auto;background:#111827;
+  border:1px solid #344155;border-radius:18px;padding:28px
+}
+.source-panel h2{font-size:2rem}
+.source-panel li{font-size:1rem;margin-bottom:9px}
+.close-sources{float:left}
+
+/* ending */
+.end-word{font-size:clamp(5rem,15vw,12rem);font-weight:900;letter-spacing:.08em}
+.end-rule{
+  height:2px;width:0;background:var(--gold);
+  margin:15px auto;animation:lineGrow 2s ease forwards
+}
+@keyframes lineGrow{from{width:0}to{width:100px}}
+
+@media(max-width:750px){
+  .slide{padding:5vh 5vw 13vh}
+  .two-col,.pizza-grid{grid-template-columns:1fr}
+  .two-col{gap:20px}
+  .pizza img{height:180px}
+  .media{min-height:220px}
+  .two-col .media{min-height:230px}
+  .controls{bottom:10px;left:10px}
+  .controls button{padding:7px 12px}
+  .counter{bottom:18px;right:12px}
+  #scatter{height:320px}
+  .opening-orbit{width:85vw}
+  .opening-orbit.orbit-two{width:65vw}
+  .opening-orbit.orbit-three{width:42vw}
+  .opening-ring{width:90vw}
+  .opening-title-wrap{padding:0 5vw}
+  .opening-side-label{display:none}
+  .opening-stage{min-height:560px}
+}
+
+/* =====================================================
+   PRESENTATION START GATE
+===================================================== */
+.opening-slide:not(.started) .opening-stage *{
+  animation-play-state:paused !important;
+}
+.opening-start{
+  position:absolute;z-index:30;left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  padding:15px 34px;border:1px solid #d6b66b;
+  border-radius:999px;background:linear-gradient(135deg,#1a2c40,#0b111c);
+  color:#f3d58d;font-size:1.15rem;font-weight:700;
+  letter-spacing:.04em;box-shadow:0 0 45px #d6b66b25;
+  cursor:pointer;transition:.25s
+}
+.opening-start:hover{box-shadow:0 0 65px #d6b66b55;transform:translate(-50%,-50%) scale(1.04)}
+.opening-start.hidden{opacity:0;pointer-events:none;transition:opacity .4s}
+.opening-slide:not(.started) .opening-skip{opacity:0;pointer-events:none}
+.opening-slide.started .opening-skip{opacity:.55;pointer-events:auto}
+
+/* =====================================================
+   CLICK-TO-REVEAL RESEARCH SLIDES
+===================================================== */
+.research-details{
+  max-height:0;opacity:0;overflow:hidden;
+  pointer-events:none;transform:translateY(12px);
+  transition:max-height .85s ease,opacity .55s ease,transform .55s ease;
+}
+.research-details.shown{
+  max-height:1500px;opacity:1;pointer-events:auto;transform:none;
+}
+.research-reveal-wrap{
+  display:flex;justify-content:center;margin:22px 0 0;
+}
+.research-reveal-button{
+  border:1px solid #7894b2;background:#111c2b;color:#d9e5f1;
+  padding:10px 24px;border-radius:999px;font-size:.9rem;
+  cursor:pointer;transition:.2s
+}
+.research-reveal-button:hover{border-color:var(--gold);color:var(--gold)}
+.research-reveal-button.revealed{opacity:.55;cursor:default}
+
+/* Reddit post-style screenshot card */
+.reddit-post-shot{
+  width:min(760px,100%);margin:12px auto 0;
+  background:#fff;color:#20242a;border-radius:14px;
+  padding:22px 26px;box-shadow:0 18px 60px #0008;
+  direction:ltr;text-align:left
+}
+.reddit-shot-top{display:flex;align-items:center;gap:8px;color:#66717e;font-size:.9rem}
+.reddit-mark{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#ff4500;color:#fff;font-weight:900}
+.reddit-shot-top b{color:#242a31}
+.reddit-shot-menu{margin-left:auto;font-weight:900;letter-spacing:3px}
+.reddit-shot-meta{font-size:.75rem;color:#7d8792;margin:15px 0 9px}
+.reddit-post-shot h3{font-size:clamp(1.2rem,2.2vw,1.75rem);line-height:1.25;color:#20242a;margin:0 0 15px}
+.reddit-rock-image{height:210px;max-width:500px;margin:0 auto;position:relative;overflow:hidden;border-radius:8px;background:#e7e9eb}
+.reddit-rock-image img{width:100%;height:100%;object-fit:cover}
+.reddit-rock-image span{position:absolute;bottom:8px;left:8px;background:#111b;color:white;padding:5px 9px;border-radius:4px;font-size:.65rem;letter-spacing:.12em}
+.reddit-shot-actions{display:flex;gap:25px;border-top:1px solid #e7e9ec;margin-top:15px;padding-top:13px;color:#65717e;font-size:.82rem;font-weight:600}
+.reveal-line{text-align:center;font-size:1.35rem;margin-top:18px}
+
+/* Herring recording button */
+.herring-audio-controls{display:flex;flex-direction:column;align-items:center;gap:7px;margin-top:12px}
+.fish-audio-button{border:1px solid #78a9d8;background:#102338;color:#e4f2ff;padding:10px 22px;border-radius:999px;cursor:pointer}
+.fish-audio-button:hover{background:#1b3853}
+.herring-audio-controls .small{font-size:.72rem;text-align:center}
+
+/* Rebuilt fish-wake animation */
+.flow-lines-new{animation:flowDashNew 1.4s linear infinite}
+@keyframes flowDashNew{to{stroke-dashoffset:-44}}
+.wake-vortices path{animation:vortexPulseNew 2.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.wake-vortices path:nth-child(even){animation-delay:-1.1s}
+@keyframes vortexPulseNew{from{opacity:.35;transform:scale(.86)}to{opacity:1;transform:scale(1.08)}}
+.dead-fish-new{animation:fishUpstreamNew 4.5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes fishUpstreamNew{from{transform:translateX(0)}to{transform:translateX(-175px)}}
+
+/* Penguin ballistic illustration */
+.penguin-ballistics{height:430px;min-height:430px;display:block}
+.penguin-ballistics svg{position:absolute;inset:0;width:100%;height:100%}
+.penguin-side{transform-origin:438px 205px;animation:penguinBreath 3s ease-in-out infinite}
+@keyframes penguinBreath{50%{transform:translateY(-3px)}}
+.poop-trajectory{stroke-dasharray:9 7;animation:trajectoryDash 1.1s linear infinite}
+@keyframes trajectoryDash{to{stroke-dashoffset:-32}}
+.penguin-distance-result{display:flex;align-items:baseline;gap:14px;margin:8px 0 16px}
+.penguin-distance-result strong{font-size:clamp(2.8rem,5vw,4.4rem);line-height:1;color:var(--gold)}
+.penguin-distance-result span{color:var(--muted);font-size:.95rem}
+.pressure-comparison{display:flex;gap:24px;flex-wrap:wrap;margin:8px 0}
+.pressure-comparison>div{display:flex;flex-direction:column;gap:2px}
+.pressure-comparison b{font-size:1.05rem;color:#c5d3e1}
+.pressure-comparison span{font-size:.78rem;color:var(--muted)}
+.pressure-mini{
+  position:absolute;right:12px;top:10px;z-index:3;
+  display:flex;align-items:center;gap:8px;
+  padding:5px 9px;border-radius:8px;background:#080b12cc;
+  border:1px solid #65758a88;color:#9eafc0;font-size:.65rem
+}
+.pressure-mini b{font-size:.85rem;color:var(--gold)}
+.pressure-toggle{font-size:.72rem;padding:6px 10px}
+.ballistic-calcs{opacity:.9}
+
+/* Original AI model-number chart */
+.model-number-slide{width:100%;max-width:1300px;margin:auto}
+.model-number-slide h2{text-align:center;margin-bottom:20px}
+.model-original-graph{
+  width:100%;height:min(72vh,760px);background:#fff;
+  border-radius:12px;padding:12px;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 15px 45px #0007
+}
+.model-original-graph img{width:100%;height:100%;object-fit:contain}
+
+</style>
+</head>
+
+<body>
+<div id="progress"></div>
+<div id="counter" class="counter"></div>
+
+<div class="sources-global">
+  <button onclick="toggleSources()">מקורות ↗</button>
+</div>
+
+<!-- 1 — CINEMATIC OPENING -->
+<section class="slide center opening-slide active"
+         data-notes="לחיצה על התחלת מצגת מפעילה את רצף הפתיח. אפשר לדלג עם החצים.">
+  <div class="opening-stage">
+    <div class="opening-crosshair"></div>
+    <div class="opening-orbit"></div>
+    <div class="opening-orbit orbit-two"></div>
+    <div class="opening-orbit orbit-three"></div>
+    <div class="opening-ring"></div>
+    <div class="emblem-glow"></div>
+
+    <div class="opening-emblem">
+      <svg viewBox="0 0 160 160">
+        <circle cx="80" cy="80" r="66" fill="none" stroke="#d6b66b" stroke-width="1.5"/>
+        <circle cx="80" cy="80" r="53" fill="none" stroke="#78a9d8" stroke-width="1" stroke-dasharray="3 5"/>
+        <path d="M80 16V144M16 80H144" stroke="#d6b66b" stroke-width="1" opacity=".7"/>
+        <path d="M80 32L119 55V105L80 128L41 105V55Z"
+              fill="none" stroke="#d6b66b" stroke-width="2"/>
+        <path d="M80 47L108 64V96L80 113L52 96V64Z"
+              fill="#78a9d8" fill-opacity=".12" stroke="#78a9d8" stroke-width="1.5"/>
+        <circle cx="80" cy="80" r="11" fill="#d6b66b"/>
+        <circle cx="80" cy="80" r="4" fill="#080b12"/>
+        <path d="M80 4V13M80 147V156M4 80H13M147 80H156"
+              stroke="#d6b66b" stroke-width="2"/>
+        <path d="M28 28L37 37M123 123L132 132M132 28L123 37M37 123L28 132"
+              stroke="#78a9d8" stroke-width="1.5"/>
+      </svg>
+    </div>
+
+    <div class="opening-title-wrap">
+      <div class="opening-conference-name">INTERNATIONAL SCIENTIFIC CONFERENCE</div>
+      <div class="opening-small-rule"></div>
+      <h1 class="opening-main-title">
+        המחקרים הכי חשובים אי פעם
+        <span>ששיפרו את החיים שלנו משמעותית</span>
+      </h1>
+      <div class="opening-presenter">בן חרמוני · ערב מצגות 33</div>
+    </div>
+
+    <div class="opening-side-label left">RESEARCH · DISCOVERY · INNOVATION</div>
+    <div class="opening-side-label right">EST. 2026 · VOL. XXXIII</div>
+    <div class="opening-bottom">AN EVENING DEDICATED TO THE PURSUIT OF KNOWLEDGE</div>
+
+    <div class="opening-particle" style="left:18%;top:72%;animation-delay:.2s"></div>
+    <div class="opening-particle" style="left:28%;top:30%;animation-delay:1.1s"></div>
+    <div class="opening-particle" style="left:72%;top:68%;animation-delay:2s"></div>
+    <div class="opening-particle" style="left:82%;top:25%;animation-delay:2.8s"></div>
+    <div class="opening-particle" style="left:60%;top:80%;animation-delay:1.7s"></div>
+    <div class="opening-particle" style="left:42%;top:15%;animation-delay:3.2s"></div>
+    <div class="opening-particle" style="left:12%;top:42%;animation-delay:2.4s"></div>
+  </div>
+  <button class="opening-start" id="openingStart" onclick="startOpening()">התחלת מצגת</button>
+  <button class="opening-skip" onclick="nextSlide()">דלג על הפתיח →</button>
+</section>
+
+<!-- 2 -->
+<section class="slide center" data-notes="להקריא את הטקסט ברצינות, כמו פתיחה של כנס מדעי אמיתי.">
+  <div class="content">
+    <div class="kicker">Our Mission</div>
+    <h2>המסע האנושי אחר ידע</h2>
+    <p>לאורך ההיסטוריה, האנושות התמודדה עם שאלות מורכבות. מחקר, חדשנות וסקרנות הובילו אותנו אל עבר עתיד טוב יותר.</p>
+    <p class="accent">הערב נצדיע לאנשים שהעזו לשאול את השאלות החשובות באמת.</p>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-notes="לתת לקהל לקרוא את השאלה לפני שממשיכים.">
+  <div class="content">
+    <div class="kicker">Research 01</div>
+    <h2>האם אפשר ללקק סלע?</h2>
+    <div class="reddit-post-shot">
+		<img src="assets/rock-post.jpg" alt="Original image attached to the Reddit geology post">
+    </div>
+    <p class="accent reveal-line">מסתבר שעשו על זה מחקר!</p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-notes="להסביר על Halite ועל זיהוי מרקם של מינרלים. לא לעודד ליקוק סלעים אקראיים.">
+  <div class="content">
+    <div class="kicker">Research 01 · The Science</div>
+    <h2>המדע שמאחורי הליקוק</h2>
+    <div class="two-col">
+      <div class="research-details">
+        <p>גיאולוגים משתמשים לעיתים בחוש הטעם ובמגע הלשון כדי לזהות מאפיינים של מינרלים.</p>
+        <p><b>Halite</b> הוא למעשה מלח סלע, ולכן טעמו מלוח.</p>
+        <p>מרקם של מינרלים מסוימים יכול לספק מידע נוסף.</p>
+        <p class="small">אין להסיק מכך שכדאי לטעום סלעים לא מזוהים.</p>
+        <div class="source"><a href="https://www.nps.gov/articles/detojr-backyard-geology.htm" target="_blank">National Park Service · Backyard Geology ↗</a></div>
+      </div>
+      <div class="two-col" style="gap:12px">
+        <div class="media mineral-card">
+          <img src="https://geologyscience.com/wp-content/uploads/2018/05/Halite-Mineral-1.jpg" alt="Halite crystals">
+          <span class="mineral-tag">HALITE</span>
+        </div>
+        <div class="media mineral-card">
+          <img src="https://e-rocks.com/sites/erocks/files/item-images/5505/2025-05-27/IMG_8030.JPG" alt="Halite crystals on rock">
+          <span class="mineral-tag">CRYSTAL STRUCTURE</span>
+        </div>
+      </div>
+    </div>
+    <div class="research-reveal-wrap"><button class="research-reveal-button" onclick="revealResearch(this)">חשיפת פרטי המחקר</button></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-notes="מחקר: Ethanol ingestion affects flight performance and echolocation in Egyptian fruit bats. העטלפים טסו לאט יותר לאחר צריכת מזון עם אתנול, ונמצאו שינויים בקריאות האקולוקציה ובהתנהגות.">
+  <div class="content">
+    <div class="kicker">Research 02</div>
+    <h2>עטלפים שיכורים</h2>
+    <div class="two-col">
+      <div class="research-details">
+        <p>חוקרים בדקו כיצד צריכת אתנול משפיעה על עטלפי פירות מצריים.</p>
+        <p>העטלפים שטסו לאחר צריכת מזון עם אתנול טסו לאט יותר.</p>
+        <p>נמצאו גם שינויים בקריאות האקולוקציה וביכולת שלהם להתמצא באמצעותן.</p>
+        <div class="source"><a href="https://pubmed.ncbi.nlm.nih.gov/20153407/" target="_blank">Sánchez et al. (2010) · Original study ↗</a></div>
+      </div>
+      <div class="bat-scene">
+        <div class="sound-wave"></div><div class="sound-wave"></div><div class="sound-wave"></div>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/1/15/PikiWiki_Israel_11327_Wildlife_and_Plants_of_Israel-Bat-003.jpg" alt="Egyptian fruit bat">
+      </div>
+    </div>
+    <div class="research-reveal-wrap"><button class="research-reveal-button" onclick="revealResearch(this)">חשיפת פרטי המחקר</button></div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-notes="להסביר שהסלמון היה מת. מדובר בהדגמה של Multiple Comparisons ו-False Positives, לא בהוכחה ש-fMRI חסר ערך.">
+  <div class="content">
+    <div class="kicker">Research 03</div>
+    <h2>דג מת בתוך מכשיר MRI</h2>
+    <div class="two-col">
+      <div class="research-details">
+        <p>בניסוי מפורסם הוכנס סלמון מת למכשיר fMRI.</p>
+        <p>בניתוח ראשוני הופיעו אזורים שנראו כמו פעילות מוחית.</p>
+        <p class="accent">הבעיה: False Positives כתוצאה מהשוואות סטטיסטיות מרובות.</p>
+        <p class="small">לאחר תיקון סטטיסטי מתאים, לא נותרו אזורי פעילות מובהקים.</p>
+        <div class="source"><a href="https://prefrontal.org/files/posters/Bennett-Salmon-2009.pdf" target="_blank">Bennett et al. · Original poster (2009) ↗</a></div>
+      </div>
+      <div class="salmon-figure">
+        <svg class="salmon-svg" viewBox="0 0 600 300" role="img" aria-label="Illustrative fMRI scan of a salmon">
+          <defs>
+            <linearGradient id="fishScan" x1="0" x2="1">
+              <stop stop-color="#d4d7d9"/><stop offset="1" stop-color="#555e68"/>
+            </linearGradient>
+          </defs>
+          <g class="salmon-grid">
+            <path d="M20 30H580M20 80H580M20 130H580M20 180H580M20 230H580"/>
+            <path d="M80 10V270M160 10V270M240 10V270M320 10V270M400 10V270M480 10V270"/>
+          </g>
+          <path d="M65 150 Q120 65 255 90 Q360 105 430 145 Q370 190 255 205 Q125 220 65 150Z" fill="url(#fishScan)" opacity=".85"/>
+          <path d="M65 150L28 105L35 190Z" fill="#89929b"/>
+          <path d="M170 108Q205 65 240 103L220 130Z" fill="#aeb6bc"/>
+          <path d="M180 180Q210 220 245 190L225 170Z" fill="#89929b"/>
+          <circle cx="365" cy="140" r="6" class="activation"/>
+          <circle cx="350" cy="152" r="4" class="activation"/>
+          <circle cx="380" cy="158" r="3" class="activation"/>
+          <path d="M20 30H580" class="scan-line"/>
+          <text x="25" y="285" fill="#aeb8c6" font-size="13">ILLUSTRATIVE SCAN · NOT THE ORIGINAL MRI</text>
+        </svg>
+      </div>
+    </div>
+    <div class="research-reveal-wrap"><button class="research-reveal-button" onclick="revealResearch(this)">חשיפת פרטי המחקר</button></div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-notes="להציג את סיפור החשד לצוללות סובייטיות. להיזהר מהטענה שכל הרעשים היו דגים. המחקר תיעד pulsed chirp בעקבות שחרור גז.">
+  <div class="content">
+    <div class="kicker">Research 04</div>
+    <h2>דגים שמפליצים ומבלבלים צוללות</h2>
+    <div class="two-col">
+      <div class="research-details">
+        <p>במהלך המלחמה הקרה נשמעו קולות מסתוריים מתחת למים, שעוררו חשד לפעילות צוללות.</p>
+        <p>מחקרים בחנו קולות שמפיקים דגי Herring באמצעות שחרור בועות גז.</p>
+        <p>הקול האופייני תואר כרצף קצר של פולסים — <b>Pulsed Chirp</b>.</p>
+        <p class="small">לא כל הדיווחים ההיסטוריים הוכחו כקולות של דגים.</p>
+        <div class="source">
+          <a href="https://improbable.com/2021/02/19/a-vivid-new-telling-of-the-herring-farts-soviet-sub-history/" target="_blank">הסיפור ההיסטורי ↗</a> ·
+          <a href="https://www.sciencedirect.com/science/article/pii/S0990744003000172" target="_blank">Wahlberg & Westerberg (2003) ↗</a> ·
+          <a href="https://fishsounds.net/recording.js?id=95dd79fc-f4a4-4e10-881f-d69beea5b39b" target="_blank">FishSounds recording ↗</a>
+        </div>
+      </div>
+      <div>
+        <div class="media" style="margin-bottom:12px">
+          <img src="https://www.fisheries.noaa.gov/s3/2024-10/atlantic-herring.jpg" alt="Atlantic herring school">
+        </div>
+        <div class="spectro">
+          <svg viewBox="0 0 600 240" preserveAspectRatio="none">
+            <g stroke="#263c50" stroke-width="1">
+              <path d="M0 40H600M0 80H600M0 120H600M0 160H600M0 200H600"/>
+              <path d="M100 0V240M200 0V240M300 0V240M400 0V240M500 0V240"/>
+            </g>
+            <g class="spectro-glow">
+              <ellipse cx="140" cy="120" rx="85" ry="25"/>
+              <ellipse cx="330" cy="160" rx="105" ry="22"/>
+              <ellipse cx="490" cy="85" rx="75" ry="18"/>
+            </g>
+            <path class="spectro-wave" d="M0 130 Q20 70 40 130 T80 130 T120 130 T160 130 T200 130 T240 130 T280 130 T320 130 T360 130 T400 130 T440 130 T480 130 T520 130 T560 130 T600 130"/>
+            <path class="spectro-wave" d="M0 170 Q20 145 40 170 T80 170 T120 170 T160 170 T200 170 T240 170 T280 170 T320 170 T360 170 T400 170 T440 170 T480 170 T520 170 T560 170 T600 170" opacity=".5"/>
+          </svg>
+        </div>
+        <div class="herring-audio-controls">
+          <button class="fish-audio-button" onclick="playFishRecording()">▶ השמעת הקלטת Herring</button>
+          <span class="small">הקלטת FRT של Pacific herring · FishSounds (לא הקלטת המקור של מחקר 2003)</span>
+        </div>
+      </div>
+    </div>
+    <div class="research-reveal-wrap"><button class="research-reveal-button" onclick="revealResearch(this)">חשיפת פרטי המחקר</button></div>
+  </div>
+  <audio id="fishAudio" preload="none" src="https://minio.fishsounds.net/recording-audios/752_WilsonB-2004_Clupea-pallasii_FRT-3.wav"></audio>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-notes="הניסוי: פורל מת הוצב מאחורי גליל D בתוך תעלת זרימה. שובל המערבולות הניע אותו בתנודות פסיביות ואף גרם לו לנוע קדימה נגד הגרר.">
+  <div class="content">
+    <div class="kicker">Research 05</div>
+    <h2>הדג המת ששוחה נגד הזרם</h2>
+    <div class="two-col">
+      <div class="research-details">
+        <p>חוקרים הציבו דג פורל שהומת מאחורי גליל בתוך תעלת זרימת מים.</p>
+        <p>הגליל יצר שובל של מערבולות — <b>Kármán vortex street</b>.</p>
+        <p>הזרימה התנודתית הניעה את גוף הדג באופן פסיבי, ואף קידמה אותו לכיוון הגליל.</p>
+        <p class="small">לא מדובר בשחייה אקטיבית: הדג היה מת, והתנועה נגרמה מהזרימה.</p>
+        <div class="source"><a href="https://ims.ut.ee/images/3/3e/Passive_energy_extraction_in_the_wake_of_bluff_objects_by_fish-Beal.pdf" target="_blank">Beal et al. · Passive Energy Extraction in the Wake of Bluff Objects by Fish ↗</a></div>
+      </div>
+      <div class="vortex-scene">
+        <svg viewBox="0 0 650 370" role="img" aria-label="Dead trout passively moving upstream toward a cylinder in a vortex wake">
+          <defs>
+            <marker id="flowArrowNew" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#7bc4dc"/></marker>
+            <marker id="motionArrowNew" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L9 5L0 10Z" fill="#d6b66b"/></marker>
+          </defs>
+          <rect x="0" y="0" width="650" height="370" fill="#071723"/>
+          <g class="flow-lines-new">
+            <path d="M15 55H625M15 105H625M15 155H625M15 205H625M15 255H625M15 305H625" stroke="#7bc4dc" stroke-width="2" stroke-dasharray="9 13" opacity=".48"/>
+          </g>
+          <path d="M25 25H605" stroke="#7bc4dc" stroke-width="2" marker-end="url(#flowArrowNew)"/>
+          <text x="325" y="17" text-anchor="middle" fill="#9bcfe1" font-size="13">MEAN FLOW DIRECTION →</text>
+          <rect x="125" y="70" width="48" height="230" rx="23" fill="#aeb9c5" stroke="#e5edf4" stroke-width="2"/>
+          <ellipse cx="149" cy="70" rx="24" ry="9" fill="#e7edf2"/>
+          <text x="149" y="330" text-anchor="middle" fill="#c5d0db" font-size="13">D-CYLINDER</text>
+          <g class="wake-vortices">
+            <path d="M205 105c25 -35 70 -15 55 18c-12 25 -48 20 -45 -4" fill="none" stroke="#65b4d6" stroke-width="3" opacity=".9"/>
+            <path d="M260 245c25 -35 70 -15 55 18c-12 25 -48 20 -45 -4" fill="none" stroke="#65b4d6" stroke-width="3" opacity=".9"/>
+            <path d="M320 105c25 -35 70 -15 55 18c-12 25 -48 20 -45 -4" fill="none" stroke="#65b4d6" stroke-width="3" opacity=".9"/>
+            <path d="M375 245c25 -35 70 -15 55 18c-12 25 -48 20 -45 -4" fill="none" stroke="#65b4d6" stroke-width="3" opacity=".9"/>
+          </g>
+          <path d="M540 185H205" stroke="#d6b66b" stroke-width="4" stroke-dasharray="10 8" marker-end="url(#motionArrowNew)"/>
+          <text x="375" y="165" text-anchor="middle" fill="#f0d38a" font-size="14" font-weight="700">PASSIVE UPSTREAM MOTION</text>
+          <g transform="translate(500 190)">
+            <g class="dead-fish-new">
+              <path d="M0 0 Q42 -29 98 -10 Q121 0 98 13 Q42 30 0 0Z" fill="#c99b56" stroke="#f3d58d" stroke-width="2"/>
+              <path d="M98 0L133 -27L130 27Z" fill="#b98742" stroke="#f3d58d" stroke-width="1.5"/>
+              <path d="M46 -13L67 -34L77 -9Z" fill="#b98742"/>
+              <path d="M47 13L68 34L77 10Z" fill="#b98742"/>
+              <circle cx="12" cy="-5" r="4" fill="#101820"/>
+              <path d="M-2 0L-11 -6L-11 6Z" fill="#e7c17a"/>
+            </g>
+          </g>
+          <text x="520" y="235" fill="#e9c879" font-size="13" text-anchor="middle">DEAD TROUT</text>
+          <text x="325" y="355" fill="#90a6b8" font-size="12" text-anchor="middle">VORTEX STREET · SCHEMATIC BASED ON BEAL ET AL.</text>
+        </svg>
+      </div>
+    </div>
+    <div class="research-reveal-wrap"><button class="research-reveal-button" onclick="revealResearch(this)">חשיפת פרטי המחקר</button></div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-notes="המחקר חישב את הלחצים לפי מרחק של כ-40 סנטימטרים. 60 kPa מתייחס לצואה סמיכה יותר, בדומה לשמן זית; צואה מימית הוערכה בכ-10 kPa. אלה חישובים מתצפיות וצילומים, לא מדידת לחץ ישירה.">
+  <div class="content">
+    <div class="kicker">Research 06</div>
+    <h2>בליסטיקת קקי של פינגווינים</h2>
+    <div class="two-col penguin-layout">
+      <div class="research-details">
+        <p>המחקר ניסה לחשב את הלחץ הדרוש כדי להגיע למרחק של כ־40 ס״מ.</p>
+        <div class="penguin-distance-result"><strong>40 cm</strong><span>טווח אופקי משוער</span></div>
+        <div class="pressure-comparison">
+          <div><b>10 kPa</b><span>צואה מימית</span></div>
+          <div><b>60 kPa</b><span>צואה סמיכה יותר</span></div>
+        </div>
+        <p class="small">הערכים מבוססים על חישובים מתצפיות וצילומים, ולא על מדידה ישירה במעבדה.</p>
+        <div class="source"><a href="https://doi.org/10.1007/s00300-003-0563-3" target="_blank">Meyer-Rochow & Gál (2003) · Pressures produced when penguins pooh ↗</a></div>
+		  </div><div class="penguin-stage penguin-ballistics">
+		  <svg viewBox="0 0 760 430" role="img"
+			   aria-label="Penguin facing right with a ballistic trajectory travelling up and left from its rear">
+
+			<defs>
+			  <linearGradient id="penguinBodyNew" x1="0" x2="1">
+				<stop offset="0" stop-color="#111c29"/>
+				<stop offset="1" stop-color="#3b5065"/>
+			  </linearGradient>
+
+			  <linearGradient id="trajectoryGlow" x1="0" x2="1">
+				<stop offset="0" stop-color="#d6b66b" stop-opacity=".15"/>
+				<stop offset="1" stop-color="#d6b66b"/>
+			  </linearGradient>
+
+			  <marker id="poopArrowNew" markerWidth="9" markerHeight="9"
+					  refX="7" refY="4" orient="auto">
+				<path d="M0 0L8 4L0 8Z" fill="#d6b66b"/>
+			  </marker>
+
+			  <marker id="vectorArrow" markerWidth="8" markerHeight="8"
+					  refX="6" refY="4" orient="auto">
+				<path d="M0 0L7 4L0 8Z" fill="#78a9d8"/>
+			  </marker>
+
+			  <pattern id="mathGrid" width="30" height="30" patternUnits="userSpaceOnUse">
+				<path d="M30 0H0V30" fill="none" stroke="#344155"
+					  stroke-width="1" opacity=".5"/>
+			  </pattern>
+			</defs>
+
+			<!-- Background grid -->
+			<rect x="0" y="0" width="760" height="430"
+				  fill="url(#mathGrid)" opacity=".55"/>
+
+			<!-- Coordinate axes -->
+			<path d="M35 355H725" stroke="#71869b" stroke-width="1.5"
+				  opacity=".65"/>
+			<path d="M70 390V35" stroke="#71869b" stroke-width="1.5"
+				  opacity=".65"/>
+
+			<text x="710" y="378" fill="#91a9bd" font-size="13">x</text>
+			<text x="52" y="40" fill="#91a9bd" font-size="13">y</text>
+
+			<!-- Geometric construction -->
+			<g fill="none" stroke="#78a9d8" opacity=".5">
+			  <circle cx="155" cy="145" r="75" stroke-dasharray="5 7"/>
+			  <circle cx="155" cy="145" r="49"/>
+			  <path d="M155 65V225M75 145H235"/>
+			  <path d="M155 145L210 105" stroke-width="2"/>
+			  <path d="M155 145L155 65" stroke-dasharray="3 5"/>
+			</g>
+
+			<g fill="#9bb8d2" font-size="12">
+			  <text x="244" y="105">θ</text>
+			</g>
+
+			<!-- Ground and measurement line -->
+			<path d="M25 355H735" stroke="#526476" stroke-width="2"/>
+			<path d="M220 355V315M70 355V315"
+				  stroke="#7bc4dc" stroke-dasharray="4 5" opacity=".8"/>
+
+			<!-- Penguin: facing RIGHT, rear on LEFT -->
+			<g class="penguin-side-new">
+			  <!-- Body -->
+			  <ellipse cx="315" cy="245" rx="67" ry="105"
+					   fill="url(#penguinBodyNew)"
+					   stroke="#91a1b2" stroke-width="3"/>
+
+			  <!-- Belly -->
+			  <ellipse cx="333" cy="260" rx="39" ry="77"
+					   fill="#eef0e9"/>
+
+			  <!-- Head -->
+			  <circle cx="350" cy="120" r="48"
+					  fill="#1b2633" stroke="#91a1b2" stroke-width="3"/>
+
+			  <!-- Beak pointing right -->
+			  <path d="M390 124L445 140L390 151Z"
+					fill="#e6a94f" stroke="#f5c66f" stroke-width="2"/>
+
+			  <!-- Eye -->
+			  <circle cx="365" cy="108" r="6" fill="white"/>
+			  <circle cx="368" cy="108" r="3" fill="#101820"/>
+
+			  <!-- Wing -->
+			  <path d="M302 205Q245 240 276 305Q318 284 326 235Z"
+					fill="#172330" stroke="#71869b" stroke-width="2"/>
+
+			  <!-- Tail / rear -->
+			  <path d="M263 290Q225 305 222 328Q255 323 280 305Z"
+					fill="#172330" stroke="#91a1b2" stroke-width="2"/>
+
+			  <!-- Feet -->
+			  <path d="M295 340L278 355L315 355L326 342"
+					fill="none" stroke="#e6a94f" stroke-width="9"
+					stroke-linecap="round"/>
+			  <path d="M345 340L338 355L375 355L381 340"
+					fill="none" stroke="#e6a94f" stroke-width="9"
+					stroke-linecap="round"/>
+
+			  <!-- Exit point -->
+			  <circle cx="222" cy="300" r="7"
+					  fill="#d6b66b" stroke="#fff0c8" stroke-width="2"/>
+			</g>
+
+			<!-- Ballistic trajectory: from rear, travelling UP and LEFT -->
+			<path d="M222 300 Q165 95 65 165"
+				  fill="none" stroke="url(#trajectoryGlow)"
+				  stroke-width="5" stroke-dasharray="10 7"
+				  marker-end="url(#poopArrowNew)"
+				  class="poop-trajectory-new"/>
+
+			<!-- Moving projectile -->
+			<g class="poop-projectile-new">
+			  <animateMotion dur="3.2s" repeatCount="indefinite"
+							 path="M222 300 Q165 95 65 165"/>
+			  <path d="M0 0
+					   C-9 -8 -7 -19 2 -23
+					   C12 -20 17 -9 8 0
+					   C5 5 1 5 0 0Z"
+					fill="#9b7048" stroke="#d9b58a" stroke-width="1.5"/>
+			</g>
+
+			<!-- Trajectory reference points -->
+			<g fill="#d6b66b">
+			  <circle cx="222" cy="300" r="4"/>
+			  <circle cx="65" cy="165" r="4"/>
+			</g>
+
+			<!-- Range measurement -->
+			<path d="M222 375H65" stroke="#7bc4dc" stroke-width="2"/>
+			<path d="M222 368V382M65 368V382"
+				  stroke="#7bc4dc" stroke-width="2"/>
+			<text x="143" y="398" text-anchor="middle"
+				  fill="#9ed5e7" font-size="17" font-weight="bold">
+			  Δx ≈ 0.40 m
+			</text>
+
+			<!-- Height measurement -->
+			<path d="M35 300V165" stroke="#7bc4dc"
+				  stroke-width="1.5" stroke-dasharray="5 5"/>
+			<text x="27" y="238" text-anchor="end"
+				  fill="#9ed5e7" font-size="14">
+			  Δh ≈ 0.20 m
+			</text>
+
+			<!-- Decorative mathematical annotations -->
+			<g fill="#9bb0c4" font-family="monospace" font-size="13">
+			  <text x="518" y="45">y(x) = x tan θ − kx²</text>
+			  <text x="518" y="68">g = 9.81 m/s²</text>
+			  <text x="518" y="91">Δx / Δh ≈ 2.0</text>
+			  <text x="518" y="114">v₀ → trajectory</text>
+			</g>
+
+			<!-- Decorative vectors and geometry -->
+			<g fill="none" stroke="#78a9d8" stroke-width="1.5"
+			   opacity=".75">
+			  <path d="M510 190L590 190" marker-end="url(#vectorArrow)"/>
+			  <path d="M510 190L510 125" marker-end="url(#vectorArrow)"/>
+			  <path d="M510 190L565 145" marker-end="url(#vectorArrow)"/>
+			  <path d="M630 170L680 170L680 220Z"/>
+			  <circle cx="655" cy="195" r="32" stroke-dasharray="4 5"/>
+			</g>
+
+			<g fill="#9bb0c4" font-size="12">
+			  <text x="592" y="184">vₓ</text>
+			  <text x="518" y="125">vᵧ</text>
+			  <text x="565" y="139">v₀</text>
+			  <text x="630" y="245">VECTOR FIELD</text>
+			</g>
+
+			<!-- Small measurement marks -->
+			<g stroke="#526476" stroke-width="1">
+			  <path d="M65 345V365M95 350V360M125 350V360M155 350V360
+					   M185 350V360M222 345V365"/>
+			</g>
+		  </svg>
+		</div>
+    </div>	
+    <div class="research-reveal-wrap"><button class="research-reveal-button" onclick="revealResearch(this)">חשיפת פרטי המחקר</button></div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-notes="להציג את Project Pigeon של B. F. Skinner. להסביר את מנגנון הניקור ואת העובדה שהפרויקט לא הגיע לשימוש מבצעי.">
+  <div class="content">
+    <div class="kicker">Research 07</div>
+    <h2>יונים שמכוונות טילים</h2>
+    <div class="two-col">
+      <div class="research-details">
+        <p>במלחמת העולם השנייה, הפסיכולוג B. F. Skinner ניסה לפתור בעיה הנדסית בעזרת יונים.</p>
+        <p>היונים אומנו לנקר תמונת מטרה שהוצגה להן.</p>
+        <p>הניקורים היו אמורים לשמש אותות למערכת ההנחיה של הטיל.</p>
+        <p>הפרויקט נבחן, אך לא הגיע לשימוש מבצעי.</p>
+        <div class="source">
+          <a href="https://www.bfskinner.org/project-pigeon/" target="_blank">B. F. Skinner Foundation · Project Pigeon ↗</a><br>
+          <a href="https://www.bbc.com/reel/video/p0kl5kcz/the-ww2-experiment-to-make-pigeon-guided-missiles" target="_blank">BBC · The WW2 experiment ↗</a>
+        </div>
+      </div>
+      <div class="pigeon-photo">
+        <img src="https://ichef.bbci.co.uk/images/ic/1024xn/p0kp4mbc.jpg" alt="B F Skinner and pigeon">
+      </div>
+    </div>
+    <div class="research-reveal-wrap"><button class="research-reveal-button" onclick="revealResearch(this)">חשיפת פרטי המחקר</button></div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-notes="להציג את המחקר בטוגו. לא לחשוף את העדפת הפיצה.">
+  <div class="content">
+    <div class="kicker">Audience Question</div>
+    <h2>מה לטאות אוהבות לאכול?</h2>
+    <div class="two-col">
+      <div class="research-details">
+        <p>במחקר שנערך באתר נופש בטוגו, חוקרים בחנו את העדפות המזון של לטאות Rainbow Lizard.</p>
+        <p>במסגרת הניסוי הוצעו להן שני סוגי פיצה, והחוקרים תיעדו את הבחירות שלהן לאורך ימי תצפית.</p>
+        <p class="small">Dendi et al. (2023) · Opportunistic foraging strategy of rainbow lizards at a seaside resort in Togo.</p>
+      </div>
+      <div class="media cover">
+        <img src="https://hullomagazin.hu/uploads/content-img/images/Agama-Lizard-06.jpg" alt="Rainbow agama lizard">
+      </div>
+    </div>
+    <div class="source research-details"><a href="https://doi.org/10.1111/aje.13100" target="_blank">המחקר המקורי ↗</a></div>
+    <div class="research-reveal-wrap"><button class="research-reveal-button" onclick="revealResearch(this)">חשיפת פרטי המחקר</button></div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-notes="לתת לקהל לבחור. לא לחשוף את התוצאה עד ללחיצה.">
+  <div class="content">
+    <div class="kicker">Choose One</div>
+    <h2>איזו פיצה הלטאות העדיפו?</h2>
+    <div class="pizza-grid">
+      <div class="pizza" onclick="selectPizza(this)">
+		<img
+		  src="https://commons.wikimedia.org/wiki/Special:FilePath/Four-Cheese_Pizza.jpg?width=1200"
+		  alt="Four cheese pizza"
+		  loading="eager"
+		>	
+        <h3>Four Cheeses</h3>
+        <p>מוצרלה, גורגונזולה, פרמזן וגבינה נוספת.</p>
+      </div>
+      <div class="pizza" onclick="selectPizza(this)">
+        <img src="https://apnapunjab.eu/_next/image?q=75&url=%2FImages%2F4+Stagioni.png&w=640" alt="Four seasons pizza">
+        <h3>Four Seasons</h3>
+        <p>ארבעה אזורים עם תוספות שונות, כמו פטריות, ארטישוק, זיתים ונקניק.</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:24px">
+      <span id="pizzaChoice" class="small">בחרו אחת מהאפשרויות</span>
+      <br><br>
+      <button onclick="showPizzaAnswer()">חשיפת התוצאה</button>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide center" data-notes="התוצאה הייתה Four Cheeses. המחקר כלל תשע לטאות ושתי אפשרויות פיצה.">
+  <div class="content">
+    <div class="kicker">The Result</div>
+    <h2>הפיצה המנצחת הייתה...</h2>
+    <div class="pizza-answer reveal" id="pizza-answer">Four Cheeses</div>
+    <p class="reveal" id="pizza-detail">הלטאות אכלו מפיצת ארבע הגבינות והתעלמו מפיצת ארבע העונות.</p>
+    <p class="small reveal" id="pizza-stats">9 לטאות · 2 סוגי פיצה</p>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide center" data-notes="לעבור לפרק הגרפים. לשנות מעט את הקצב.">
+  <div class="content">
+    <div class="kicker">Part II · Data Visualization</div>
+    <h1>גרפים שאסור היה לתת להם לצאת מהמעבדה</h1>
+    <p class="subtitle">גרפים מקוללים שמצאתי</p>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-notes="להסביר על משתנה שלישי: עונת הקיץ. מתאם אינו סיבתיות. להראות את הגרף המקורי ולא שחזור.">
+  <div class="content">
+    <div class="kicker">Cursed Graph 01</div>
+    <h2>מכירות גלידה מול תקיפות כרישים</h2>
+    <div class="two-col">
+      <div class="graph-card" style="padding:10px;background:#fff">
+        <img
+          src="https://www.crews.bank/hubfs/Ice%20Cream%20vs%20Shark%20Attacks%2011.11.png"
+          alt="Original Ice Cream Sales vs Shark Attacks chart"
+          style="display:block;width:100%;height:auto;border-radius:5px">
+      </div>
+      <div>
+        <div class="sun">☀️</div>
+        <p>שני המשתנים עולים בקיץ ויורדים בחורף.</p>
+        <p>האם אחד גורם לשני?</p>
+        <p class="accent">או שאולי יש משתנה שלישי?</p>
+        <p class="small">הגרף המקורי כפי שפורסם על ידי Crews Bank & Trust.</p>
+        <div class="source"><a href="https://www.crews.bank/charts/ice-cream-vs.-shark-attacks" target="_blank">המקור והגרף המקורי ↗</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-notes="הגרף המקורי מציג שמות מודלים אמיתיים לאורך ציר הזמן, אבל ציר ה־Y הוא רק מספר המודל.">
+  <div class="content model-number-slide">
+    <h2>מדידת מודלי AI</h2>
+    <div class="model-original-graph">
+      <img src="https://files.mikebowler.ca/images/model_number_chart.webp" alt="Original chart plotting AI model numbers against release dates, with model names labelled">
+    </div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-notes="תמונה מתוך פוסט ב-r/ExplainTheJoke, שהועלה במקור מ-r/physicsmemes.">
+  <div class="content">
+    <div class="kicker">Cursed Graph 03</div>
+
+    <h2>גילינו מגמה סטטיסטית!</h2>
+
+    <img
+      class="full-slide-image"
+      src="https://i.redd.it/lm7e7evh3dvd1.jpeg"
+      alt="Original physics meme from Reddit"
+      referrerpolicy="no-referrer"
+      loading="eager"
+    >
+
+    <div class="source">
+      <a href="https://www.reddit.com/r/ExplainTheJoke/comments/1g5y4oo/found_on_rphysicsmemes/"
+         target="_blank">
+        מקור התמונה ↗
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-notes="להציג את הגרף מהחולצה, ואז לחשוף את החולצה עצמה.">
+  <div class="content">
+    <div class="kicker">Cursed Graph 04</div>
+    <h2>האם אהבת ציצי משתנה לאורך השנים?</h2>
+    <div class="two-col">
+      <div class="shirt-graph">
+        <h3 style="color:#111;text-align:center">MEN'S INTEREST IN BOOBS OVER TIME</h3>
+        <svg viewBox="0 0 500 300">
+          <path d="M55 35V245H465" fill="none" stroke="#111" stroke-width="3"/>
+          <path d="M55 55H115L180 220L250 220L330 55L455 55" fill="none" stroke="#df3030" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="#111" font-size="18" font-family="Arial">
+            <text x="55" y="275">0</text><text x="145" y="275">3</text>
+            <text x="240" y="275">5</text><text x="430" y="275">20</text>
+            <text x="250" y="298" text-anchor="middle">AGE</text>
+          </g>
+        </svg>
+        <p style="color:#111;text-align:center;font-size:1rem">גרף ההדפס</p>
+      </div>
+      <div>
+        <img class="shirt-img" src="https://img-va.myshopline.com/image/store/1702872641012/-%2835%29.webp?h=700&w=700" alt="Men's interest in boobs over time shirt">
+        <p class="small" style="color:var(--muted);margin-top:10px">תמונת חולצה עם הדפס דומה לגרף. קישור למוצר שסופק:</p>
+        <a href="https://www.amazon.com.au/Funny-Interest-Boobs-Humor-T-Shirt/dp/B0H175K73R" target="_blank">פתיחת המוצר ב־Amazon ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 -->
+<section class="slide" data-notes="להפעיל את סרטון Reddit המקורי.">
+  <div class="content">
+    <div class="kicker">Cursed Graph 05</div>
+    <h2>גרף המדינות שמנהיגיהן עשו את צרכיהם במקדונלד'ס</h2>
+    <div class="video-frame">
+      <video id="redditVideo" controls playsinline preload="metadata">
+        <source src="assets/graph_video.mp4" type="video/mp4">
+        הדפדפן שלך אינו תומך בהפעלת וידאו.
+      </video>
+    </div>
+    <p class="video-source">
+      <a href="https://www.reddit.com/r/okbuddyretard/comments/jglg5o/a_graph_depicting_countries_whos_leaders_shat/" target="_blank">הפוסט המקורי ב־Reddit ↗</a>
+    </p>
+  </div>
+</section>
+
+<!-- 20 -->
+<section class="slide center">
+  <div>
+    <div class="end-word">סוף</div>
+    <div class="end-rule"></div>
+  </div>
+</section>
+
+<div class="controls">
+  <button onclick="previousSlide()" title="שקופית קודמת">←</button>
+  <button onclick="nextSlide()" title="שקופית הבאה">→</button>
+  <button onclick="toggleFullscreen()" title="מסך מלא">⛶</button>
+  <button onclick="toggleNotes()" title="הערות מרצה">N</button>
+</div>
+
+<div id="notes" class="notes"></div>
+
+<div id="sourceDrawer">
+  <div class="source-panel">
+    <button class="close-sources" onclick="toggleSources()">סגירה ✕</button>
+    <div class="kicker">References & Sources</div>
+    <h2>מקורות המחקרים</h2>
+    <p class="small">קישורים למאמרים, לפוסטים ולחומרי המקור. חלק מההמחשות במצגת הן שחזורים גרפיים ולא תמונות מקוריות.</p>
+    <ol>
+      <li><b>ליקוק סלעים:</b> <a href="https://www.nps.gov/articles/detojr-backyard-geology.htm" target="_blank">National Park Service – Backyard Geology</a> · <a href="https://www.reddit.com/r/geology/comments/1nwh69m/saw-this-on-instagram-any-truth-to-this-possibilty/" target="_blank">Reddit discussion</a></li>
+      <li><b>עטלפים שיכורים:</b> <a href="https://pubmed.ncbi.nlm.nih.gov/20153407/" target="_blank">Sánchez et al. (2010) – Original study</a></li>
+      <li><b>סלמון מת:</b> <a href="https://prefrontal.org/files/posters/Bennett-Salmon-2009.pdf" target="_blank">Bennett et al. – Original poster (2009)</a></li>
+      <li><b>הרינג:</b> <a href="https://www.sciencedirect.com/science/article/pii/S0990744003000172" target="_blank">Wahlberg & Westerberg (2003)</a> · <a href="https://fishsounds.net/recording.js?id=95dd79fc-f4a4-4e10-881f-d69beea5b39b" target="_blank">FishSounds FRT recording (Pacific herring)</a> · <a href="https://improbable.com/2021/02/19/a-vivid-new-telling-of-the-herring-farts-soviet-sub-history/" target="_blank">Historical account</a></li>
+      <li><b>דג מת בזרם:</b> <a href="https://ims.ut.ee/images/3/3e/Passive_energy_extraction_in_the_wake_of_bluff_objects_by_fish-Beal.pdf" target="_blank">Passive Energy Extraction in the Wake of Bluff Objects by Fish</a></li>
+      <li><b>פינגווינים:</b> <a href="https://doi.org/10.1007/s00300-003-0563-3" target="_blank">Meyer-Rochow & Gál (2003)</a></li>
+      <li><b>Project Pigeon:</b> <a href="https://www.bfskinner.org/project-pigeon/" target="_blank">B. F. Skinner Foundation</a> · <a href="https://www.bbc.com/reel/video/p0kl5kcz/the-ww2-experiment-to-make-pigeon-guided-missiles" target="_blank">BBC</a></li>
+      <li><b>לטאות ופיצה:</b> <a href="https://doi.org/10.1111/aje.13100" target="_blank">Dendi et al. (2023)</a></li>
+      <li><b>גלידה וכרישים:</b> <a href="https://www.crews.bank/charts/ice-cream-vs.-shark-attacks" target="_blank">Original graph</a></li>
+      <li><b>גרף מספרי מודלים:</b> <a href="https://blog.mikebowler.ca/2026/10/04/paltering/" target="_blank">Mike Bowler</a></li>
+      <li><b>גרף החולצה:</b> <a href="https://www.amazon.com.au/Funny-Interest-Boobs-Humor-T-Shirt/dp/B0H175K73R" target="_blank">Amazon product</a></li>
+      <li><b>גרף מקדונלד'ס:</b> <a href="https://www.reddit.com/r/okbuddyretard/comments/jglg5o/a_graph_depicting_countries_whos_leaders_shat/" target="_blank">Original Reddit post</a></li>
+    </ol>
+    <hr>
+    <p class="small">Image credits: Reddit / Pizzardi Artigianale / US National Park Service / GeologyScience / e-Rocks / Wikimedia Commons / NOAA Fisheries / BBC / Hüllő Magazin. זכויות התמונות נשארות לבעליהן.</p>
+  </div>
+</div>
+
+<script>
+/* =====================================================
+   SLIDE NAVIGATION
+===================================================== */
+
+let current=0;
+const slides=[...document.querySelectorAll('.slide')];
+const notes=document.getElementById('notes');
+let selectedPizza=null;
+let scatterResizeTimer=null;
+
+function updateSlide(){
+  slides.forEach((s,i)=>s.classList.toggle('active',i===current));
+
+  document.getElementById('counter').textContent=
+    `${current+1} / ${slides.length}`;
+
+  document.getElementById('progress').style.width=
+    `${((current+1)/slides.length)*100}%`;
+
+  notes.classList.remove('visible');
+
+  if(current===12){
+    setTimeout(()=>{
+      ['pizza-answer','pizza-detail','pizza-stats'].forEach(id=>{
+        document.getElementById(id)?.classList.add('shown');
+      });
+    },250);
+  }
+
+  const video=document.getElementById('redditVideo');
+  if(video && current!==18) video.pause();
+
+  if(current===16) setTimeout(generateScatter,100);
+}
+
+function nextSlide(){
+  if(current<slides.length-1){
+    current++;
+    updateSlide();
+  }
+}
+function previousSlide(){
+  if(current>0){
+    current--;
+    updateSlide();
+  }
+}
+
+function toggleFullscreen(){
+  if(!document.fullscreenElement){
+    document.documentElement.requestFullscreen?.();
+  }else{
+    document.exitFullscreen?.();
+  }
+}
+
+function toggleNotes(){
+  const t=slides[current].dataset.notes||'';
+  notes.textContent=t;
+  notes.classList.toggle('visible');
+}
+
+function toggleSources(){
+  document.getElementById('sourceDrawer').classList.toggle('open');
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.target && ['INPUT','TEXTAREA'].includes(e.target.tagName)) return;
+
+  if(e.key==='ArrowRight'){e.preventDefault();nextSlide();}
+  if(e.key==='ArrowLeft'){e.preventDefault();previousSlide();}
+  if(e.key===' '){e.preventDefault();nextSlide();}
+  if(e.key.toLowerCase()==='n'){toggleNotes();}
+  if(e.key.toLowerCase()==='f'){toggleFullscreen();}
+
+  if(e.key==='Escape'){
+    document.getElementById('sourceDrawer').classList.remove('open');
+    notes.classList.remove('visible');
+  }
+});
+
+/* =====================================================
+   PIZZA INTERACTION
+===================================================== */
+
+function selectPizza(el){
+  document.querySelectorAll('.pizza').forEach(p=>{
+    p.classList.remove('selected');
+  });
+
+  el.classList.add('selected');
+  selectedPizza=el.querySelector('h3').textContent;
+
+  document.getElementById('pizzaChoice').textContent=
+    'הבחירה שלכם: '+selectedPizza;
+}
+
+function showPizzaAnswer(){
+  document.querySelectorAll('.pizza').forEach(p=>{
+    const name=p.querySelector('h3').textContent;
+    p.classList.toggle('correct',name==='Four Cheeses');
+    p.classList.toggle('wrong',name!=='Four Cheeses');
+  });
+
+  document.getElementById('pizzaChoice').textContent=
+    'התוצאה מוכנה — עברו לשקופית הבאה';
+}
+
+/* =====================================================
+   SCATTER PLOT
+===================================================== */
+
+function generateScatter(){
+  const canvas=document.getElementById('scatter');
+  if(!canvas) return;
+
+  const rect=canvas.getBoundingClientRect();
+  if(rect.width<10) return;
+
+  const dpr=window.devicePixelRatio||1;
+  canvas.width=Math.round(rect.width*dpr);
+  canvas.height=Math.round(rect.height*dpr);
+
+  const ctx=canvas.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+
+  const w=rect.width,h=rect.height;
+  ctx.clearRect(0,0,w,h);
+
+  const left=55,right=w-25,top=25,bottom=h-45;
+
+  ctx.strokeStyle='#344155';
+  ctx.lineWidth=1;
+
+  for(let i=0;i<=4;i++){
+    const y=top+(bottom-top)*i/4;
+    ctx.beginPath();
+    ctx.moveTo(left,y);
+    ctx.lineTo(right,y);
+    ctx.stroke();
+  }
+
+  ctx.strokeStyle='#9ca3af';
+  ctx.lineWidth=1.5;
+  ctx.beginPath();
+  ctx.moveTo(left,top);
+  ctx.lineTo(left,bottom);
+  ctx.lineTo(right,bottom);
+  ctx.stroke();
+
+  const pts=[];
+  for(let i=0;i<45;i++){
+    pts.push({
+      x:left+Math.random()*(right-left),
+      y:top+Math.random()*(bottom-top)
+    });
+  }
+
+  const mx=pts.reduce((a,p)=>a+p.x,0)/pts.length;
+  const my=pts.reduce((a,p)=>a+p.y,0)/pts.length;
+
+  const num=pts.reduce((a,p)=>a+(p.x-mx)*(p.y-my),0);
+  const den=pts.reduce((a,p)=>a+(p.x-mx)**2,0);
+  const slope=num/den;
+  const intercept=my-slope*mx;
+
+  ctx.fillStyle='#78a9d8';
+
+  pts.forEach((p,i)=>{
+    setTimeout(()=>{
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,4,0,Math.PI*2);
+      ctx.fill();
+    },i*9);
+  });
+
+  setTimeout(()=>{
+    ctx.strokeStyle='#d6b66b';
+    ctx.lineWidth=3;
+    ctx.beginPath();
+    ctx.moveTo(left,intercept+slope*left);
+    ctx.lineTo(right,intercept+slope*right);
+    ctx.stroke();
+  },450);
+
+  document.getElementById('scatter-status').textContent=
+    '45 נקודות אקראיות · קו רגרסיה ליניארית · נתונים חדשים בכל לחיצה';
+}
+
+window.addEventListener('resize',()=>{
+  clearTimeout(scatterResizeTimer);
+  scatterResizeTimer=setTimeout(()=>{
+    if(current===16) generateScatter();
+  },150);
+});
+
+/* =====================================================
+   REVEAL DETAILS ON RESEARCH SLIDES
+===================================================== */
+
+function revealResearch(button){
+  const slide=button.closest('.slide');
+  if(!slide) return;
+  slide.querySelectorAll('.research-details').forEach(el=>el.classList.add('shown'));
+  button.textContent='פרטי המחקר מוצגים';
+  button.disabled=true;
+  button.classList.add('revealed');
+}
+
+/* =====================================================
+   OPENING SEQUENCE
+===================================================== */
+
+function startOpening(){
+  const slide=document.querySelector('.opening-slide');
+  if(!slide) return;
+  slide.classList.add('started');
+  const button=document.getElementById('openingStart');
+  if(button) button.classList.add('hidden');
+}
+
+/* =====================================================
+   HERRING AUDIO — REAL FISH SOUNDS RECORDING
+===================================================== */
+
+function playFishRecording(){
+  const audio=document.getElementById('fishAudio');
+  const button=document.querySelector('.fish-audio-button');
+  if(!audio) return;
+  audio.currentTime=0;
+  const playback=audio.play();
+  if(playback && typeof playback.catch==='function'){
+    playback.catch(()=>{
+      if(button) button.textContent='לא ניתן לטעון את ההקלטה';
+    });
+  }
+  if(button){
+    button.textContent='▶ השמעה חוזרת';
+    audio.onended=()=>button.textContent='▶ השמעת הקלטת Herring';
+  }
+}
+
+/* =====================================================
+   PENGUIN PRESSURE DISPLAY
+===================================================== */
+
+let pressureMode='thick';
+
+function togglePressureMode(){
+  pressureMode=pressureMode==='thick'?'watery':'thick';
+  const el=document.getElementById('pressureValue');
+  if(el) el.textContent=pressureMode==='thick'?'60 kPa':'10 kPa';
+}
+
+/* =====================================================
+   INITIALIZE
+===================================================== */
+
+updateSlide();
+</script>
+</body>
+</html>
